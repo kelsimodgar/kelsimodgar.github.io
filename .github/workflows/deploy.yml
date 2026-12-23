@@ -27,8 +27,8 @@ jobs:
           mkdir -p site/menu
           cat tools/site-src.tar.xz.b64.part* | base64 -d | xz -dc | tar -xf -
           sha256sum -c <<'EOF'
-          900e72496854e3250dc8728b1524a402ce31c4571f9c25abded0e43b547dbf7f  tools/build_site.py
-          1bc58b15a3221d517983039f67a99aea9c48e86c349c83d1a7ad62006b49a87c  site/menu/menu.js
+          fa3dd01130bdd84a3a5a6b9ef1fd40fd4eeb21d13e548bc3b559c8a5d006ced6  tools/build_site.py
+          57cb8eef98d254cd1dd43c5a19f9394c4137c52fd8ed99bdd85697031b7a41f7  site/menu/menu.js
           27eccd7f727ceab4bf8c60369b89a77e0c95e351b23c7dc9a42323890d936f30  site/menu/menu.css
           5466eae69f1242111a6d420ace6d86928f19a65fe82a9e5f218731a1b9849a3e  site/menu/payloads.json
           EOF
