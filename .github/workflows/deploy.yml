@@ -27,10 +27,10 @@ jobs:
           mkdir -p site/menu
           cat tools/site-src.tar.xz.b64.part* | base64 -d | xz -dc | tar -xf -
           sha256sum -c <<'EOF'
-c6ac2b76457f22a40db7c1f0b30740390593ef0d7266d426f0c05726bdbaeca3  tools/build_site.py
-6ca48c8b6890e32f4785c8ddde7a9bac32f463763dca5829a45d62a12c769414  site/menu/menu.js
-f9adef2c75ea5ab0f417ee7fea64b6586db7a889eebded94380be165f4e38b6b  site/menu/menu.css
-5466eae69f1242111a6d420ace6d86928f19a65fe82a9e5f218731a1b9849a3e  site/menu/payloads.json
+          c6ac2b76457f22a40db7c1f0b30740390593ef0d7266d426f0c05726bdbaeca3  tools/build_site.py
+          6ca48c8b6890e32f4785c8ddde7a9bac32f463763dca5829a45d62a12c769414  site/menu/menu.js
+          f9adef2c75ea5ab0f417ee7fea64b6586db7a889eebded94380be165f4e38b6b  site/menu/menu.css
+          5466eae69f1242111a6d420ace6d86928f19a65fe82a9e5f218731a1b9849a3e  site/menu/payloads.json
           EOF
 
       - name: Set up Python
