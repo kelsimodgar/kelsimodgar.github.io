@@ -27,10 +27,10 @@ jobs:
           mkdir -p site/menu
           cat tools/site-src.tar.xz.b64.part* | base64 -d | xz -dc | tar -xf -
           sha256sum -c <<'EOF'
-          c6ac2b76457f22a40db7c1f0b30740390593ef0d7266d426f0c05726bdbaeca3  tools/build_site.py
-          f2d6b0a235ab1c9fc0f79d088b3e110b995641d5e2085c28e7d64f220ec5277d  site/menu/menu.js
-          f9adef2c75ea5ab0f417ee7fea64b6586db7a889eebded94380be165f4e38b6b  site/menu/menu.css
-          5466eae69f1242111a6d420ace6d86928f19a65fe82a9e5f218731a1b9849a3e  site/menu/payloads.json
+          bd10160cadf293b7fe1cfb27add656d5e523c9231e4896d83636d5acfc4bd9a0  tools/build_site.py
+          082028a4106463608b395f423069bc0db286dcca7c1b55c2cf6cfe44a510b155  site/menu/menu.js
+          4a8f53f6e08af1db54e39e2f21cf13fb0175c2b75e4d8ca12e9dba3fb6e42696  site/menu/menu.css
+          64c7b62c1f83014afc76b66b5cb637786b1c94ad632e40a34919877a05a7f7df  site/menu/payloads.json
           EOF
 
       - name: Set up Python
@@ -61,6 +61,9 @@ jobs:
           curl -fsSL --retry 3 -o payloads/nanodns.elf https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf
           curl -fsSL --retry 3 -o payloads/nexHEN-PS5.elf https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS5.elf
           curl -fsSL --retry 3 -o payloads/kstuff-14.23.elf https://github.com/Fenix46/kstuff-ng-14.23/releases/download/v0.1.1/kstuff.elf
+          curl -fsSL --retry 3 -o payloads/shadowmountplus.elf https://github.com/drakmor/ShadowMountPlus/releases/download/1.17beta13b/shadowmountplus.elf
+          curl -fsSL --retry 3 -o payloads/savegarage-jb-ps5.elf https://github.com/chewlord76/save-garage-jb-ps5/releases/download/v1.68.0-jb-ps5.2/savegarage-jb-ps5.elf
+          curl -fsSL --retry 3 -o payloads/ViceTuner_v2.4.2.elf https://github.com/HSgod/ViceTuner/releases/download/v2.4.2/ViceTuner_v2.4.2.elf
 
       - name: Verify payload hashes
         run: |
@@ -71,6 +74,9 @@ jobs:
           fea649cea7546eab716b571226fb3f7038f60087cf1fca24c33aa843c4761ab1  payloads/nanodns.elf
           7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b  payloads/nexHEN-PS5.elf
           53eafcda618a825c5e55a9c19a18eee2d8f9741a0256631288cf9d3cd579e1cd  payloads/kstuff-14.23.elf
+          ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e  payloads/shadowmountplus.elf
+          8a31aecfe3546f8acbc5d7d605e0ffce12023283e235b8752e6c7e324715c459  payloads/savegarage-jb-ps5.elf
+          c5eec71d9b933a2b2374a1bb9a2dcc8d4213f8b62d2d050908d1b45f6d56cbc7  payloads/ViceTuner_v2.4.2.elf
           EOF
 
       - name: Build site
