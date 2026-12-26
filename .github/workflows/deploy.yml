@@ -27,9 +27,11 @@ jobs:
           mkdir -p site/menu
           cat tools/site-src.tar.xz.b64.part* | base64 -d | xz -dc | tar -xf -
           sha256sum -c <<'EOF'
-          fd162068a052865ed37cd3eb37798197d7c2a07b4fdd1017084a64441ceb1e24  tools/build_site.py
-          0a82bbde8f4fc35b2730d6a43721f97e44ad572a60432177009c59d73391bc8a  site/menu/menu.js
+          ac5ab3ce30fb3713137b3376c7e16af87c8cacccad69276237437d4648a99565  tools/build_site.py
+          d08038014c51fd2f2b2502d1733f9364ec921c2327473069aaa39981618aff4d  site/menu/menu.js
+          dadf2c7fa4a50894ba5fe1409175a5ee107f8675a1e634c9c7542e8530a873fe  site/menu/jailbreak.js
           98bfd27e0560f592f159992bd7b3fac8dc24991dc9a0d48fe119e66c332da014  site/menu/menu.css
+          65dcf878a935a10b22bfce287b2330e54a68c6d27678761f27ec1ef3bbd5e75e  site/menu/jailbreak.css
           d7fb05d6af09aa24cf410ea147f04749fdf48eb6149095a4c9179a149434920f  site/menu/payloads.json
           EOF
 
