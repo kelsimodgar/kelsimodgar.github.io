@@ -4,7 +4,7 @@
 
 [![Live page](https://img.shields.io/badge/live-kelsimodgar.github.io-22d3ee?style=flat-square)](https://kelsimodgar.github.io/)
 [![Firmware](https://img.shields.io/badge/PS5-14.00%20--%2014.42-003791?style=flat-square)](#firmware)
-[![Auto Loader](https://img.shields.io/badge/PKG-WebKit%20Auto%20Loader%20v1.0.0-7de8ff?style=flat-square)](#webkit-auto-loader-package)
+[![WebKit loader](https://img.shields.io/badge/ELF-WebKit%20loader%20v1.1.0-7de8ff?style=flat-square)](#webkit-loader-webkit-auto-loader)
 [![License](https://img.shields.io/badge/license-GPL--3.0%20(autoloader)-8a9bb0?style=flat-square)](autoloader/LICENSE)
 
 Everything for the ElNino WebKit jailbreak on PS5 firmware 14.00 – 14.42 in one
@@ -17,11 +17,10 @@ place:
 - **LU'skstuff**, a fork of ElKerninoStuff 0.1.7: the fake-PKG (kstuff)
   patch for PS5 firmware 14.00 – 14.42. It is the first payload in the payload
   menu and covers every ElNino firmware.
-- **WebKit Auto Loader**, a PS5 homebrew package: one tile on the PS5 home
-  screen that serves the jailbreak page from the console itself and opens the
-  PS5 browser at it, so the jailbreak starts with no typing. The fast WebKit
-  chain settings live here. The page also shows it in the **WebKit loader**
-  group with a download link.
+- **WebKit loader** (WebKit Auto Loader), an ELF payload: send it from the
+  payload menu and it serves the jailbreak page from the console itself and
+  opens the PS5 browser at `http://127.0.0.1:12580/`, so the jailbreak starts
+  with no typing. The fast WebKit chain settings live here.
 
 Made by **Elkaister**, **BreadJS** and **Ascend**.
 
@@ -32,8 +31,11 @@ Made by **Elkaister**, **BreadJS** and **Ascend**.
 - **LU'skstuff 0.1.7** is now the kstuff payload in the payload menu. It
   replaces ElKerninoStuff 0.1.2 and covers all ElNino firmware, 14.00 – 14.42.
   Download: [release `luskstuff-v0.1.7`](https://github.com/kelsimodgar/kelsimodgar.github.io/releases/tag/luskstuff-v0.1.7).
-- **WebKit loader card**: the payload menu has a new **WebKit loader** group
-  with the **WebKit Auto Loader v1.0.0** PKG download link.
+- **WebKit loader 1.1.0** is now an ELF payload in the payload menu (Send
+  WebKit loader). The 1.0.0 PKG tile could not start on the PS5 (CE-100008-9)
+  and its release is removed.
+- The local page served by the WebKit loader offers LU'skstuff 0.1.7 and the
+  other current payloads.
 - ShadowMountPlus and NexHEN notes now point to LU'skstuff. ShadowMountPlus is
   offered on 14.40 and 14.42 as well.
 - New source folder [`luskstuff/`](luskstuff) and release `luskstuff-v0.1.7`.
@@ -45,7 +47,7 @@ Made by **Elkaister**, **BreadJS** and **Ascend**.
 | [`tools/site-src.tar.xz.b64.part*`](tools) | Source of the web page: `build_site.py`, the payload list and the page scripts, packed in parts |
 | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Builds the page and deploys it to GitHub Pages on each push to `main` |
 | [`luskstuff/`](luskstuff) | Source and build of LU'skstuff 0.1.7 (kstuff fork for fake PKGs on 14.00 – 14.42) |
-| [`autoloader/`](autoloader) | Source of the WebKit Auto Loader PS5 package (C app, build scripts, icon, package builder) |
+| [`autoloader/`](autoloader) | Source of the WebKit loader (WebKit Auto Loader) payload (C app, build scripts, icon, page packer) |
 | [`assets/`](assets) | Banners for this README |
 
 ## The web page
@@ -56,9 +58,9 @@ Open **<https://kelsimodgar.github.io/>** in the PS5 internet browser.
 - The **Payload menu** lists payloads that work on firmware 14.00 – 14.42.
   Choose a payload and press **Send**. Payloads go to elfldr on
   `127.0.0.1:9021`. Send **LU'skstuff** first.
-- The **WebKit loader** group holds the **WebKit Auto Loader** PKG card with
-  its download link. It is a PS5 package, not an ELF payload, so it is not
-  sent to the ELF loader.
+- **WebKit loader (WebKit Auto Loader)** is in the payload menu. It starts a
+  local page server on the PS5 and opens the browser there. It is 13.8 MB and
+  not in the offline cache, so send it while the PS5 is online.
 - **Clear cache and cookies**, **Reload page**, **Check ELF loader** and
   **Copy logs** are on the toolbar.
 - **Auto-send Payload Manager** sends Payload Manager by itself after the
@@ -94,46 +96,54 @@ notification `FPKG patch installed successfully`. Load it again after each
 reboot. The changes over ElKerninoStuff 0.1.2 are in
 [`luskstuff/README.md`](luskstuff/README.md#whats-new-in-luskstuff-017).
 
-## WebKit Auto Loader package
+## WebKit loader (WebKit Auto Loader)
 
 ![WebKit Auto Loader banner](assets/banner-autoloader.png)
 
+WebKit loader 1.1.0 is an ELF payload for the ElNino payload menu (elfldr on
+port 9021). It needs the jailbreak to be active: first open
+<https://kelsimodgar.github.io/> and let the ElNino chain finish.
+
 | Item | Value |
 | --- | --- |
-| Download | [WebKitAutoLoader-v1.0.0-fw14.00-14.42.pkg](https://github.com/kelsimodgar/kelsimodgar.github.io/releases/download/v1.0.0/WebKitAutoLoader-v1.0.0-fw14.00-14.42.pkg) |
-| Checksum | [SHA-256](https://github.com/kelsimodgar/kelsimodgar.github.io/releases/download/v1.0.0/WebKitAutoLoader-v1.0.0-fw14.00-14.42.pkg.sha256) |
+| Download | [webkitloader.elf](https://github.com/kelsimodgar/kelsimodgar.github.io/releases/download/webkit-loader-v1.1.0/webkitloader.elf) |
+| Checksum | [SHA-256](https://github.com/kelsimodgar/kelsimodgar.github.io/releases/download/webkit-loader-v1.1.0/webkitloader.elf.sha256) |
 | Firmware | PS5 14.00 – 14.42 |
-| Version | 1.0.0 |
-| Title ID | `LAPY51235` |
+| Version | 1.1.0 |
+| Size | 13,780,704 bytes |
+| SHA-256 | `5604a416581d5534c251e21b7bbbdebc20c74ac8e61299e6cf3e227565d69072` |
 | Local page | `http://127.0.0.1:12580/` |
 | Icon | version 2: flat WebKit globe with white lightning bolt and `V2` badge |
 
-### Install and use
+### Use
 
-1. Send **LU'skstuff (kstuff)** from the payload menu or another payload
-   loader, and wait for the "FPKG patch installed successfully" notification.
-   Load LU'skstuff again after each reboot.
-2. Install `WebKitAutoLoader-v1.0.0-fw14.00-14.42.pkg` with your package
-   installer.
-3. Start **WebKit Auto Loader** from the PS5 home screen.
-4. The app starts a web server at `http://127.0.0.1:12580/` and opens the PS5
-   browser there by itself. The jailbreak chain starts at page load.
-5. When the page says Jailbroken, use the payload menu on the page.
+1. Open <https://kelsimodgar.github.io/> in the PS5 browser and let the ElNino
+   chain finish.
+2. In the payload menu, press **Send WebKit loader**. Send **LU'skstuff**
+   first if you use fake PKG apps.
+3. The payload starts a web server at `http://127.0.0.1:12580/` and opens the
+   PS5 browser there by itself. The jailbreak chain starts at page load.
+4. The page served from the console offers the current payloads (including
+   LU'skstuff 0.1.7) and the fast WebKit chain overlay. Add `?safe=1` to the
+   address for the upstream timings.
+5. If the browser does not open by itself, the notification shows the address.
+   Open `http://127.0.0.1:12580/` in the PS5 browser by hand while the payload
+   runs.
 
-What the app does:
+What the payload does:
 
 - serves the jailbreak page, chain scripts, `elfldr.elf` and all payloads from
-  its own ELF (no internet needed),
+  its own ELF (no internet needed after it is sent),
 - opens the PS5 browser with `sceSystemServiceLaunchWebBrowser`,
 - includes the fast WebKit chain overlay: `?safe=1` restores the upstream
   timings,
-- stays in the background while the page is open. Close it from the PS5
-  switcher when you are done.
+- stays in the background while the browser is open.
 
-If the browser does not open by itself, the notification shows the address.
-Open `http://127.0.0.1:12580/` in the PS5 browser by hand while the app runs.
+The 1.0.0 PKG tile could not start on the PS5 (error CE-100008-9): a payload
+ELF is not a PS5 title format. Version 1.1.0 removes the package and uses the
+ELF payload.
 
-### Build the package
+### Build the payload
 
 The build runs on Windows in Git Bash and needs Clang 18+ with `ld.lld`, the
 PS5 payload SDK, .NET 10 SDK and Python 3. Full steps are in
@@ -148,7 +158,8 @@ export DOTNET=/c/path/to/dotnet.exe
 bash scripts/build_all.sh
 ```
 
-The package is written to `autoloader/dist/`.
+The payload ELF is written to `autoloader/build/WebKitAutoLoader.elf` and
+copied to `autoloader/dist/webkitloader.elf`.
 
 ## Build the web page
 
@@ -157,7 +168,8 @@ Each push to `main` runs the `Build and deploy site` workflow:
 1. unpack `tools/site-src.tar.xz.b64.part*`,
 2. check the SHA-256 of all six source files,
 3. fetch the pinned ElNino commit `d4d069d` and the pinned payloads
-   (LU'skstuff comes from [`luskstuff/luskstuff.elf`](luskstuff/luskstuff.elf)),
+   (LU'skstuff comes from [`luskstuff/luskstuff.elf`](luskstuff/luskstuff.elf)
+   and WebKit loader from release `webkit-loader-v1.1.0`),
 4. run `python3 tools/build_site.py --stage build/site`,
 5. deploy `build/site` to GitHub Pages.
 
@@ -169,11 +181,11 @@ build uses that option, the site build does not.
 ElNino supports PS5 firmware 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and
 14.42. The page detects the firmware and shows the payloads that work on it.
 LU'skstuff (fake-package support) covers every one of these firmwares, so
-homebrew packages such as WebKit Auto Loader work on 14.00 – 14.42.
+fake PKG apps work on 14.00 – 14.42.
 
 ## Credits
 
-- **Elkaister** — page design and build, LU'skstuff, WebKit Auto Loader package.
+- **Elkaister** — page design and build, LU'skstuff, WebKit Auto Loader (WebKit loader) payload.
 - **Fenix46** — ElKerninoStuff 0.1.7 and the kstuff-ng 14.xx line, the base of
   LU'skstuff.
 - **EchoStretch**, **sleirsgoevy** — kstuff-ng and original kstuff.
@@ -187,8 +199,8 @@ homebrew packages such as WebKit Auto Loader work on 14.00 – 14.42.
 
 ## License
 
-The WebKit Auto Loader package in [`autoloader/`](autoloader) and LU'skstuff in
+The WebKit Auto Loader code in [`autoloader/`](autoloader) and LU'skstuff in
 [`luskstuff/`](luskstuff) are licensed under the GNU General Public License
 v3.0; see [`autoloader/LICENSE`](autoloader/LICENSE) and
-[`luskstuff/LICENSE`](luskstuff/LICENSE). The Auto Loader uses LibProsperoPKG
-v3.0 by SvenGDK (GPL-3.0-or-later) for package building.
+[`luskstuff/LICENSE`](luskstuff/LICENSE). The package builder files in
+`autoloader/` use LibProsperoPKG v3.0 by SvenGDK (GPL-3.0-or-later).

@@ -1,7 +1,8 @@
-# WebKit Auto Loader 1.0.0 for PS5 firmware 14.00–14.42
+# WebKit loader (WebKit Auto Loader) 1.1.0 for PS5 firmware 14.00–14.42
 
-A homebrew PS5 tile that loads the ElNino WebKit jailbreak page by itself.
-When you start **WebKit Auto Loader** from the PS5 home screen, the app:
+An ELF payload for the ElNino payload menu (elfldr, port 9021) that loads the
+ElNino WebKit jailbreak page by itself. When you press **Send WebKit loader**
+in the payload menu, the payload:
 
 1. starts a small web server on the console at `http://127.0.0.1:12580/`,
 2. opens the PS5 web browser at that address,
@@ -15,21 +16,21 @@ payloads (they are packed in the ELF too).
 > fake-signed packages (kstuff / ElKerninoStuff). Do not use an important PSN
 > account on a jailbroken console.
 
-## Package
+## Payload
 
 | Item | Value |
 | --- | --- |
-| Package file | `dist/WebKitAutoLoader-v1.0.0-fw14.00-14.42.pkg` |
-| Checksum file | `dist/WebKitAutoLoader-v1.0.0-fw14.00-14.42.pkg.sha256` |
+| Payload file | `dist/webkitloader.elf` (built to `build/WebKitAutoLoader.elf`) |
+| Checksum file | `dist/webkitloader.elf.sha256` |
 | Target firmware | PS5 14.00 to 14.42 |
-| App version | 1.0.0 |
-| Title | WebKit Auto Loader (icon version 2, "V2" badge) |
-| Title ID | `LAPY51235` |
-| Content ID | `IV9999-LAPY51235_00-WEBKITAUTOLOAD02` |
+| Version | 1.1.0 |
+| Title | WebKit loader (WebKit Auto Loader), icon version 2 ("V2" badge) |
 | Local page | `http://127.0.0.1:12580/` |
 
-The package is a fake-signed debug image. It needs a jailbroken PS5 with a
-package installer that accepts fake-signed packages.
+The payload is sent to elfldr on port 9021 after the jailbreak. The 1.0.0 PKG
+tile could not start on the PS5 (CE-100008-9): a payload ELF is not a PS5
+title format. The PKG builder files are kept for reference, but the package is
+not distributed.
 
 ## Icon version 2
 

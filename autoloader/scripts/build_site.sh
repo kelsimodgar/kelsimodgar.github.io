@@ -95,5 +95,5 @@ EOF
 )
 
 echo "== build page with the WebKit chain overlay =="
-"$PY" "$WORK/tools/build_site.py" --stage "$ROOT/build/site" --chain-overlay
+"$PY" "$WORK/tools/build_site.py" --stage "$ROOT/build/site" --chain-overlay --skip-payload webkitloader
 echo "Page ready: $ROOT/build/site"

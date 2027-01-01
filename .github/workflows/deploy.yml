@@ -27,12 +27,12 @@ jobs:
           mkdir -p site/menu
           cat tools/site-src.tar.xz.b64.part* | base64 -d | xz -dc | tar -xf -
           sha256sum -c <<'EOF'
-          9ad0aec81a2553b6aaf89a8dc34fd3a1c71eac1e86cdbde0836fb92e71bbe93c  tools/build_site.py
-          ff33b70d05bb1e3b0d2f1ea2d8e0d701c61bf97df858b5aeadf07111d6a4cf58  site/menu/menu.js
+          afeac955cf28d5701d60215727c167000d9e361e8f3590de3cf50aff4bfb7e66  tools/build_site.py
+          f25d7ce5688cdd4ffd6be022d85d1e9524d3081eb5b363baba6b8bc3b7b64c8d  site/menu/menu.js
           e25ffeb8bc3600d77bcb289ac0a37b5492ae0d8c117fb8e42de492d4c585ecc7  site/menu/jailbreak.js
           98bfd27e0560f592f159992bd7b3fac8dc24991dc9a0d48fe119e66c332da014  site/menu/menu.css
           6fbf9cc6312b591cf5b71305ddca01797828f11fbabb83793d62bdb2aaf18d8c  site/menu/jailbreak.css
-          faf884f2c30e2f48bdb00205207caa5a54dbe29c2dcfbd0ba2e9d55a2f811510  site/menu/payloads.json
+          2a65cf026cfe398ba3f63a3c646d52557813d4dc9948c2773f003c68cd11d5ad  site/menu/payloads.json
           EOF
 
       - name: Set up Python
@@ -66,6 +66,7 @@ jobs:
           curl -fsSL --retry 3 -o payloads/shadowmountplus.elf https://github.com/drakmor/ShadowMountPlus/releases/download/1.17beta13b/shadowmountplus.elf
           curl -fsSL --retry 3 -o payloads/savegarage-jb-ps5.elf https://github.com/chewlord76/save-garage-jb-ps5/releases/download/v1.68.0-jb-ps5.2/savegarage-jb-ps5.elf
           curl -fsSL --retry 3 -o payloads/ViceTuner_v2.4.2.elf https://github.com/HSgod/ViceTuner/releases/download/v2.4.2/ViceTuner_v2.4.2.elf
+          curl -fsSL --retry 3 -o payloads/webkitloader.elf https://github.com/kelsimodgar/kelsimodgar.github.io/releases/download/webkit-loader-v1.1.0/webkitloader.elf
 
       - name: Verify payload hashes
         run: |
@@ -80,6 +81,7 @@ jobs:
           ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e  payloads/shadowmountplus.elf
           8a31aecfe3546f8acbc5d7d605e0ffce12023283e235b8752e6c7e324715c459  payloads/savegarage-jb-ps5.elf
           c5eec71d9b933a2b2374a1bb9a2dcc8d4213f8b62d2d050908d1b45f6d56cbc7  payloads/ViceTuner_v2.4.2.elf
+          5604a416581d5534c251e21b7bbbdebc20c74ac8e61299e6cf3e227565d69072  payloads/webkitloader.elf
           EOF
 
       - name: Build site
