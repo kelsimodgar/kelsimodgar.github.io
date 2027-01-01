@@ -1,6 +1,6 @@
 build/*
 *.elf
-!dist/kstuff-fr.elf
+!luskstuff.elf
 *.o
 *.bin
 *.d
@@ -13,3 +13,4 @@ __pycache__/
 
 /tools/*
 !/tools/build-linux.sh
+!/tools/local_build.py
