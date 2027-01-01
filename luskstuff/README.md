@@ -28,9 +28,11 @@ loaded.
 If the install fails, turn the PS5 fully off, wait about 30 seconds, run the
 jailbreak again and send LU'skstuff again.
 
-## Changes over ElKerninoStuff 0.1.2
+## What's new in LU'skstuff 0.1.7
 
-Based on ElKerninoStuff 0.1.7. The changes in this fork:
+Based on ElKerninoStuff 0.1.7. This is the first LU'skstuff release, and it
+replaces ElKerninoStuff 0.1.2 in the payload menu on
+<https://kelsimodgar.github.io/>. Changes over ElKerninoStuff 0.1.2:
 
 - **All 14.xx firmware:** the loader switch accepts every 14.xx build. 14.00,
   14.10, 14.20, 14.22, 14.23, 14.40 and 14.42 keep their exact kernel, A53 and

@@ -25,6 +25,19 @@ place:
 
 Made by **Elkaister**, **BreadJS** and **Ascend**.
 
+## What's new
+
+### 1 January 2027
+
+- **LU'skstuff 0.1.7** is now the kstuff payload in the payload menu. It
+  replaces ElKerninoStuff 0.1.2 and covers all ElNino firmware, 14.00 – 14.42.
+  Download: [release `luskstuff-v0.1.7`](https://github.com/kelsimodgar/kelsimodgar.github.io/releases/tag/luskstuff-v0.1.7).
+- **WebKit loader card**: the payload menu has a new **WebKit loader** group
+  with the **WebKit Auto Loader v1.0.0** PKG download link.
+- ShadowMountPlus and NexHEN notes now point to LU'skstuff. ShadowMountPlus is
+  offered on 14.40 and 14.42 as well.
+- New source folder [`luskstuff/`](luskstuff) and release `luskstuff-v0.1.7`.
+
 ## What is in this repository
 
 | Path | What it is |
@@ -69,7 +82,7 @@ patches for fake packages (FPKG) and fake-signed files (FSELF).
 
 | Item | Value |
 | --- | --- |
-| Download | [`luskstuff/luskstuff.elf`](luskstuff/luskstuff.elf) (also sent by the payload menu) |
+| Download | [Release `luskstuff-v0.1.7`](https://github.com/kelsimodgar/kelsimodgar.github.io/releases/tag/luskstuff-v0.1.7) or [`luskstuff/luskstuff.elf`](luskstuff/luskstuff.elf) (also sent by the payload menu) |
 | Firmware | 14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42 (exact tables); other 14.23 builds use the nearest lower exact table |
 | Version | 0.1.7 |
 | Size | 2,113,848 bytes |
@@ -79,7 +92,7 @@ patches for fake packages (FPKG) and fake-signed files (FSELF).
 Send **LU'skstuff** first from the payload menu and wait for the PS5
 notification `FPKG patch installed successfully`. Load it again after each
 reboot. The changes over ElKerninoStuff 0.1.2 are in
-[`luskstuff/README.md`](luskstuff/README.md#changes-over-elkerninostuff-012).
+[`luskstuff/README.md`](luskstuff/README.md#whats-new-in-luskstuff-017).
 
 ## WebKit Auto Loader package
 
