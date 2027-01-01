@@ -26,6 +26,9 @@ jobs:
           set -euo pipefail
           mkdir -p site/menu
           cat tools/site-src.tar.xz.b64.part* | base64 -d | xz -dc | tar -xf -
+          wc -c tools/site-src.tar.xz.b64.part*
+          sha256sum tools/build_site.py || true
+          od -A d -t x1 -N 64 tools/build_site.py | head -4
           sha256sum -c <<'EOF'
           afeac955cf28d5701d60215727c167000d9e361e8f3590de3cf50aff4bfb7e66  tools/build_site.py
           f25d7ce5688cdd4ffd6be022d85d1e9524d3081eb5b363baba6b8bc3b7b64c8d  site/menu/menu.js
