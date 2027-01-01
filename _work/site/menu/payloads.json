@@ -1,0 +1,193 @@
+{
+  "checkedDate": "2026-12-24",
+  "targetFirmware": "14.23",
+  "supportedFirmwares": ["14.00", "14.10", "14.20", "14.22", "14.23", "14.40", "14.42"],
+  "firmwareNote": "ElNino supports firmware 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42. Each card is shown for the firmware your PS5 reports. Payloads marked Needs internet are not saved in the offline cache: send them while the PS5 is online.",
+  "works": [
+    {
+      "id": "kstuff",
+      "name": "ElKerninoStuff (kstuff) — fake PKG support",
+      "version": "0.1.2",
+      "file": "payloads/kstuff.elf",
+      "size": 2071064,
+      "sha256": "9f8a3524dfc21cb72f7b2c1dd4b07d94872edc60beaf09e67b1947b183954e2f",
+      "firmwares": ["14.20", "14.22", "14.23"],
+      "first": true,
+      "what": "Kernel and shell patches for fake packages (FPKG) and fake-signed files on PS5 14.20, 14.22 and 14.23. A homebrew PKG tile such as ElNino Loader starts only while this patch is loaded.",
+      "worksNote": "ElKerninoStuff 0.1.2 (24 Dec 2026), the 14.23 build of kstuff-ng, now with FPKG profiles for 14.20 and 14.22 as well. Send this first and wait for the PS5 notification \"FPKG patch installed successfully\" before you start a PKG tile. If the install fails, turn the PS5 fully off, wait about 30 s, run the jailbreak again and send it again. There is no kstuff build for 14.40 or 14.42 yet.",
+      "after": "Wait for \"FPKG patch installed successfully\". Load it again after each reboot. Keep it loaded while you start the tile.",
+      "source": "https://github.com/Fenix46/kstuff-ng-14.23/releases/tag/v0.1.2",
+      "sourceLabel": "Fenix46/kstuff-ng-14.23 v0.1.2 (ElKerninoStuff)"
+    },
+    {
+      "id": "pldmgr",
+      "name": "Payload Manager",
+      "version": "v0.6.6",
+      "file": "payloads/pldmgr_v0.6.6.elf",
+      "size": 2845144,
+      "sha256": "a8034055d6f9beaf4dffa4601d6505172579ab0c5f16874966f3bae89efce39f",
+      "firmwares": ["14.00", "14.10", "14.20", "14.22", "14.23", "14.40", "14.42"],
+      "what": "Web dashboard on port 8084. Import payloads, start and stop them, and keep an auto-load list.",
+      "worksNote": "Patched build bundled by ElNino upstream (24 Dec 2026), the same binary upstream starts after the jailbreak on every firmware it supports: 14.00–14.42. The 24 Dec patch adds the 14.40 and 14.42 kernel data offsets.",
+      "after": "Dashboard: http://<PS5-IP>:8084/ (on the PS5 itself: http://127.0.0.1:8084/).",
+      "source": "https://github.com/BreadJS/elnino/commit/6047542d898e69f6f885607045421191e2ef3f04",
+      "sourceLabel": "BreadJS/elnino patched pldmgr_v0.6.6.elf (24 Dec 2026)"
+    },
+    {
+      "id": "ftpsrv",
+      "name": "ftpsrv (FTP server)",
+      "version": "v0.23",
+      "file": "payloads/ftpsrv-ps5.elf",
+      "size": 192728,
+      "sha256": "93a20d6279e41af4a3d7c5d19edfa7954711a30e6dee921f7a33f3e447ef2ab9",
+      "firmwares": ["14.23"],
+      "what": "FTP server on port 2121. Can decrypt SELF files while downloading (SELF command, on by default).",
+      "worksNote": "v0.23 release notes (16 Dec 2026): adds SELF decryption on firmware 14.23. No 14.40 or 14.42 support statement yet. One report says a large eboot.bin dump panicked the kernel on 14.23, so avoid large dumps.",
+      "after": "FTP: ftp://<PS5-IP>:2121/ (anonymous login).",
+      "source": "https://github.com/ps5-payload-dev/ftpsrv/releases/tag/v0.23",
+      "sourceLabel": "ps5-payload-dev/ftpsrv v0.23"
+    },
+    {
+      "id": "shadowmountplus",
+      "name": "ShadowMountPlus",
+      "version": "1.17beta13b",
+      "file": "payloads/shadowmountplus.elf",
+      "size": 3643120,
+      "sha256": "ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e",
+      "firmwares": ["14.00", "14.10", "14.20", "14.22", "14.23", "14.40", "14.42"],
+      "needs": "kstuff",
+      "needsInternet": true,
+      "what": "Background auto-mounter. Finds game images on internal and USB storage, mounts them and adds them to the game library. Recommended image format: .ffpkg (also .exfat, .ffpfs).",
+      "worksNote": "1.7beta13 (23 Dec 2026) added firmware 14.00–14.23 support; 1.17beta13b (23 Dec 2026) supports firmware up to 14.42 and adds testkit/devkit detection. Needs kstuff: send ElKerninoStuff first. kstuff has no build for 14.40 or 14.42 yet, so this payload is not offered on those firmwares. The author warns that mounting images can cause shutdown problems or data corruption on internal drives, so keep backups.",
+      "after": "Wait for the mount message. Games appear in the library. Config and log: /data/shadowmount/.",
+      "source": "https://github.com/drakmor/ShadowMountPlus/releases/tag/1.17beta13b",
+      "sourceLabel": "drakmor/ShadowMountPlus 1.17beta13b"
+    },
+    {
+      "id": "savegarage",
+      "name": "SaveGarage JB-PS5 (GTA VI save editor)",
+      "version": "v1.68.0-jb-ps5.2",
+      "file": "payloads/savegarage-jb-ps5.elf",
+      "size": 210232,
+      "sha256": "8a31aecfe3546f8acbc5d7d605e0ffce12023283e235b8752e6c7e324715c459",
+      "firmwares": ["14.00", "14.10", "14.20", "14.22", "14.23"],
+      "needsInternet": true,
+      "what": "Save service on port 9024 for GTA VI story saves. With SaveGarage.exe on a Windows 10/11 PC on the same network, read a save, edit money, cars, outfits, weapons and more, then send it back. No FTP and no data transfer needed.",
+      "worksNote": "v1.68.0-jb-ps5.2 (23 Dec 2026): one universal ELF for firmware up to 13.60 and 14.00–14.23 (14.23 is community-reported). No 14.40 or 14.42 support statement yet. Story mode only. Close GTA VI before you send a save back, so the game does not overwrite it from memory.",
+      "after": "Keep it running, start SaveGarage.exe on the same network and enter the PS5 IP. Save service: port 9024.",
+      "source": "https://github.com/chewlord76/save-garage-jb-ps5/releases/tag/v1.68.0-jb-ps5.2",
+      "sourceLabel": "chewlord76/save-garage-jb-ps5 v1.68.0-jb-ps5.2"
+    },
+    {
+      "id": "vicetuner",
+      "name": "ViceTuner (GTA VI FPS and graphics tuner)",
+      "version": "v2.4.2",
+      "file": "payloads/ViceTuner_v2.4.2.elf",
+      "size": 526096,
+      "sha256": "c5eec71d9b933a2b2374a1bb9a2dcc8d4213f8b62d2d050908d1b45f6d56cbc7",
+      "firmwares": ["14.00", "14.10", "14.20", "14.22", "14.23", "14.40", "14.42"],
+      "needsInternet": true,
+      "what": "Runtime tuner for GTA VI on PS5: FPS unlocker (up to 60 or 120), frame generation, 120 Hz output, ReShade colour profiles, ultrawide and camera FOV. Web UI on port 6160.",
+      "worksNote": "v2.4.2 (23 Dec 2026): release notes list firmware support up to 14.42, including 14.23 (fixes the immediate startup crash on 14.x). Needs GTA VI (PPSA01547, PPSA29660, PPSA38500) on a jailbroken PS5.",
+      "after": "Open http://<PS5-IP>:6160/ in a browser on the same network. Start GTA VI after the payload.",
+      "source": "https://github.com/HSgod/ViceTuner/releases/tag/v2.4.2",
+      "sourceLabel": "HSgod/ViceTuner v2.4.2"
+    },
+    {
+      "id": "nanodns",
+      "name": "nanoDNS",
+      "version": "0.4a",
+      "file": "payloads/nanodns.elf",
+      "size": 132360,
+      "sha256": "9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464",
+      "firmwares": ["14.00", "14.10", "14.20", "14.22", "14.23", "14.40", "14.42"],
+      "what": "Small DNS proxy on port 53. Applies local domain overrides and forwards other questions to upstream DNS. Config: /data/nanodns/nanodns.ini.",
+      "worksNote": "0.4a (24 Dec 2026): release page lists PS5 firmware 1.00–14.42.",
+      "after": "DNS proxy on port 53. Edit /data/nanodns/nanodns.ini to set overrides.",
+      "source": "https://github.com/drakmor/nanoDNS/releases/tag/0.4a",
+      "sourceLabel": "drakmor/nanoDNS 0.4a"
+    },
+    {
+      "id": "nexhen",
+      "name": "NexHEN",
+      "version": "v1.10",
+      "file": "payloads/nexHEN-PS5.elf",
+      "size": 2108872,
+      "sha256": "7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b",
+      "firmwares": ["14.23"],
+      "what": "Homebrew enabler and toolbox. Adds Settings > nexHEN Toolbox, plugins, cheats, folder sorting, ftpsrv (2121), elfldr (9021), package installer (9090) and more.",
+      "worksNote": "README says PS5 any with a kernel exploit, and a 14.23 launch report says it loads. Fake-PKG and fake-SELF features need kstuff (send ElKerninoStuff above first).",
+      "after": "On the PS5, open Settings > nexHEN Toolbox (or the toolbox entry in the quick menu).",
+      "source": "https://github.com/ItsJokerZz/nexHEN/releases/tag/v1.10",
+      "sourceLabel": "ItsJokerZz/nexHEN v1.10"
+    }
+  ],
+  "unconfirmed": [
+    {
+      "name": "websrv",
+      "status": "Not confirmed",
+      "chip": "chip-warn",
+      "detail": "Web server on port 8080. Latest release v0.34 (2 Aug 2026) and pre-release v0.35 (10 Oct 2026) do not mention firmware 14.x.",
+      "source": "https://github.com/ps5-payload-dev/websrv/releases",
+      "sourceLabel": "ps5-payload-dev/websrv releases"
+    },
+    {
+      "name": "ps5-payload-dev/elfldr",
+      "status": "Not confirmed",
+      "chip": "chip-warn",
+      "detail": "Plain upstream ELF loader v0.28 (19 Nov 2026). Its release notes do not list firmware 14.x. ElNino runs its own bundled ELF loader on port 9021, and this page uses that one.",
+      "source": "https://github.com/ps5-payload-dev/elfldr/releases/tag/v0.28",
+      "sourceLabel": "ps5-payload-dev/elfldr v0.28"
+    },
+    {
+      "name": "ps5debug-NG",
+      "status": "No release yet",
+      "chip": "chip-bad",
+      "detail": "Firmware 14.00–14.23 support was in pull request #46 (tested on retail 14.23 by its author), but the pull request was closed without a merge. Latest release v1.3.3 (29 Nov 2026) has no 14.x support.",
+      "source": "https://github.com/Pharaoh2k/ps5debug-NG/pull/46",
+      "sourceLabel": "Pharaoh2k/ps5debug-NG pull request #46 (closed)"
+    },
+    {
+      "name": "ps5-app-dumper",
+      "status": "No release yet",
+      "chip": "chip-bad",
+      "detail": "Latest release v2.10 (3 Oct 2026) supports firmware up to 13.60 only. Firmware 14.00–14.23 offsets are in open pull request #43; no release includes them yet. For game dumps on 14.23, use ftpsrv (small files only) or Payload Manager.",
+      "source": "https://github.com/EchoStretch/ps5-app-dumper/pull/43",
+      "sourceLabel": "EchoStretch/ps5-app-dumper pull request #43 (open)"
+    }
+  ],
+  "cannot": [
+    {
+      "name": "etaHEN",
+      "status": "No 14.x support",
+      "chip": "chip-bad",
+      "detail": "There is no build for firmware 14.23, 14.40 or 14.42. The experimental 14.x fork covers only 14.00 and 14.10.",
+      "source": "https://github.com/GronedWaffel/etahen-11.00-13.60/releases/tag/v2.5B-14x-experimental.1",
+      "sourceLabel": "etaHEN 14.x experimental fork"
+    },
+    {
+      "name": "OnionHEN",
+      "status": "No 14.x support",
+      "chip": "chip-bad",
+      "detail": "v1.0.0-beta9 and beta10 support firmware 4.03–13.60 only.",
+      "source": "https://github.com/aydencharles/onionHEN/releases",
+      "sourceLabel": "aydencharles/onionHEN releases"
+    },
+    {
+      "name": "BackPork",
+      "status": "No 14.x support",
+      "chip": "chip-bad",
+      "detail": "The last release (0.1) was rebuilt for firmware up to 12.00. There is no 14.x update.",
+      "source": "https://github.com/BestPig/BackPork/releases/tag/0.1",
+      "sourceLabel": "BestPig/BackPork 0.1"
+    },
+    {
+      "name": "itsPLK WebKit Autoloader and Y2JB Autoloader",
+      "status": "No 14.x support",
+      "chip": "chip-bad",
+      "detail": "The exploit autoloaders cover firmware 3.00–13.60 (WebKit) and 4.03–13.60 (Y2JB). On 14.23–14.42, run ElNino from this page, send Payload Manager above, then use its Autoload tab.",
+      "source": "https://github.com/itsPLK/ps5-webkit-autoloader",
+      "sourceLabel": "itsPLK/ps5-webkit-autoloader"
+    }
+  ]
+}

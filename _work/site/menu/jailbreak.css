@@ -1,0 +1,81 @@
+/* Custom page overlay (not part of upstream ElNino).
+   Header layout, firmware range chip and credits. No chain scene, no
+   achievement toast. */
+
+.elno-hero {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+}
+
+/* menu.css hides .intro after success. Keep the custom header on the page;
+   src/menu.js scrolls to the payload menu when the jailbreak is done. */
+body.menu-open .intro.elno-hero { display: flex; }
+
+.elno-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  width: 100%;
+}
+
+.elno-hero .brand-row { flex: 1 1 auto; min-width: 0; }
+.elno-hero .brand-copy { min-width: 0; }
+.elno-hero .project-logo { width: 52px; height: 52px; }
+.elno-hero h1 { font-size: clamp(26px, 4.6vmin, 40px); letter-spacing: -0.04em; }
+.elno-hero .creators { white-space: normal; font-size: 12.5px; line-height: 1.35; overflow-wrap: break-word; }
+
+.elno-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.elno-hero-chip {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid rgba(105, 180, 237, 0.5);
+  border-radius: 999px;
+  background: rgba(105, 180, 237, 0.12);
+  color: var(--blue-bright);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.elno-hero-chip-dim {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* ---- credits ---- */
+.elno-credits {
+  width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.elno-credits summary {
+  width: max-content;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.elno-credits p { margin: 4px 0 0; }
+.elno-credits strong { color: #c9e5f8; }
+
+@media (max-width: 640px) {
+  .elno-hero-head { gap: 8px 12px; }
+  .elno-hero .project-logo { width: 44px; height: 44px; }
+}
