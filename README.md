@@ -1,4 +1,4 @@
-# ElNino WebKit — PS5 jailbreak page and WebKit Auto Loader
+# ElNino WebKit — PS5 jailbreak page, LU'skstuff and WebKit Auto Loader
 
 ![ElNino WebKit banner](assets/banner.png)
 
@@ -14,10 +14,14 @@ place:
   the ElNino jailbreak chain with a payload menu. The chain starts by itself
   when the page loads. The page is saved in the PS5 browser cache, so it also
   works offline after the first load.
+- **LU'skstuff**, a fork of ElKerninoStuff 0.1.7: the fake-PKG (kstuff)
+  patch for PS5 firmware 14.00 – 14.42. It is the first payload in the payload
+  menu and covers every ElNino firmware.
 - **WebKit Auto Loader**, a PS5 homebrew package: one tile on the PS5 home
   screen that serves the jailbreak page from the console itself and opens the
   PS5 browser at it, so the jailbreak starts with no typing. The fast WebKit
-  chain settings live here.
+  chain settings live here. The page also shows it in the **WebKit loader**
+  group with a download link.
 
 Made by **Elkaister**, **BreadJS** and **Ascend**.
 
@@ -27,6 +31,7 @@ Made by **Elkaister**, **BreadJS** and **Ascend**.
 | --- | --- |
 | [`tools/site-src.tar.xz.b64.part*`](tools) | Source of the web page: `build_site.py`, the payload list and the page scripts, packed in parts |
 | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | Builds the page and deploys it to GitHub Pages on each push to `main` |
+| [`luskstuff/`](luskstuff) | Source and build of LU'skstuff 0.1.7 (kstuff fork for fake PKGs on 14.00 – 14.42) |
 | [`autoloader/`](autoloader) | Source of the WebKit Auto Loader PS5 package (C app, build scripts, icon, package builder) |
 | [`assets/`](assets) | Banners for this README |
 
@@ -37,7 +42,10 @@ Open **<https://kelsimodgar.github.io/>** in the PS5 internet browser.
 - The page loads the ElNino WebKit chain at once and starts it by itself.
 - The **Payload menu** lists payloads that work on firmware 14.00 – 14.42.
   Choose a payload and press **Send**. Payloads go to elfldr on
-  `127.0.0.1:9021`.
+  `127.0.0.1:9021`. Send **LU'skstuff** first.
+- The **WebKit loader** group holds the **WebKit Auto Loader** PKG card with
+  its download link. It is a PS5 package, not an ELF payload, so it is not
+  sent to the ELF loader.
 - **Clear cache and cookies**, **Reload page**, **Check ELF loader** and
   **Copy logs** are on the toolbar.
 - **Auto-send Payload Manager** sends Payload Manager by itself after the
@@ -52,6 +60,26 @@ The site build keeps the upstream WebKit chain scripts. The fast chain
 settings (0.1 ms waits, 1 ms spins, wider heap range checks, observer-table
 walk retry) are in the WebKit Auto Loader page. See
 [`autoloader/README.md`](autoloader/README.md).
+
+## LU'skstuff
+
+LU'skstuff 0.1.7 is a fork of ElKerninoStuff 0.1.7 (the kstuff-ng 14.xx line,
+built on sleirsgoevy's original kstuff). It provides the kernel and shell
+patches for fake packages (FPKG) and fake-signed files (FSELF).
+
+| Item | Value |
+| --- | --- |
+| Download | [`luskstuff/luskstuff.elf`](luskstuff/luskstuff.elf) (also sent by the payload menu) |
+| Firmware | 14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42 (exact tables); other 14.23 builds use the nearest lower exact table |
+| Version | 0.1.7 |
+| Size | 2,113,848 bytes |
+| SHA-256 | `7f7b7693b853deef29da4b4cd4d4a87da3ddfb117a2b063a929dd1490017b969` |
+| License | GPL-3.0 |
+
+Send **LU'skstuff** first from the payload menu and wait for the PS5
+notification `FPKG patch installed successfully`. Load it again after each
+reboot. The changes over ElKerninoStuff 0.1.2 are in
+[`luskstuff/README.md`](luskstuff/README.md#changes-over-elkerninostuff-012).
 
 ## WebKit Auto Loader package
 
@@ -69,9 +97,9 @@ walk retry) are in the WebKit Auto Loader page. See
 
 ### Install and use
 
-1. Send **ElKerninoStuff (kstuff)** from the payload menu or another payload
+1. Send **LU'skstuff (kstuff)** from the payload menu or another payload
    loader, and wait for the "FPKG patch installed successfully" notification.
-   Load kstuff again after each reboot.
+   Load LU'skstuff again after each reboot.
 2. Install `WebKitAutoLoader-v1.0.0-fw14.00-14.42.pkg` with your package
    installer.
 3. Start **WebKit Auto Loader** from the PS5 home screen.
@@ -115,7 +143,8 @@ Each push to `main` runs the `Build and deploy site` workflow:
 
 1. unpack `tools/site-src.tar.xz.b64.part*`,
 2. check the SHA-256 of all six source files,
-3. fetch the pinned ElNino commit `d4d069d` and the pinned payloads,
+3. fetch the pinned ElNino commit `d4d069d` and the pinned payloads
+   (LU'skstuff comes from [`luskstuff/luskstuff.elf`](luskstuff/luskstuff.elf)),
 4. run `python3 tools/build_site.py --stage build/site`,
 5. deploy `build/site` to GitHub Pages.
 
@@ -126,13 +155,15 @@ build uses that option, the site build does not.
 
 ElNino supports PS5 firmware 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and
 14.42. The page detects the firmware and shows the payloads that work on it.
-kstuff (fake-package support) has builds for 14.20, 14.22 and 14.23, so
-homebrew packages such as WebKit Auto Loader need one of those three
-firmwares.
+LU'skstuff (fake-package support) covers every one of these firmwares, so
+homebrew packages such as WebKit Auto Loader work on 14.00 – 14.42.
 
 ## Credits
 
-- **Elkaister** — page design and build, WebKit Auto Loader package.
+- **Elkaister** — page design and build, LU'skstuff, WebKit Auto Loader package.
+- **Fenix46** — ElKerninoStuff 0.1.7 and the kstuff-ng 14.xx line, the base of
+  LU'skstuff.
+- **EchoStretch**, **sleirsgoevy** — kstuff-ng and original kstuff.
 - **BreadJS**, **Ascend** and **GK1899** — ElNino WebKit chain and page.
 - **SSN (Jaden Miller)** — userland R/W.
 - **TFujiwara** — NaN subscription for GLM 5.3.
@@ -143,6 +174,8 @@ firmwares.
 
 ## License
 
-The WebKit Auto Loader package in [`autoloader/`](autoloader) is licensed under
-the GNU General Public License v3.0; see [`autoloader/LICENSE`](autoloader/LICENSE).
-It uses LibProsperoPKG v3.0 by SvenGDK (GPL-3.0-or-later) for package building.
+The WebKit Auto Loader package in [`autoloader/`](autoloader) and LU'skstuff in
+[`luskstuff/`](luskstuff) are licensed under the GNU General Public License
+v3.0; see [`autoloader/LICENSE`](autoloader/LICENSE) and
+[`luskstuff/LICENSE`](luskstuff/LICENSE). The Auto Loader uses LibProsperoPKG
+v3.0 by SvenGDK (GPL-3.0-or-later) for package building.

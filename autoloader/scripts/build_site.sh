@@ -74,7 +74,7 @@ fetch() { curl -fsSL --retry 3 -o "$WORK/payloads/$1" "$2"; }
 fetch ftpsrv-ps5.elf https://github.com/ps5-payload-dev/ftpsrv/releases/download/v0.23/ftpsrv-ps5.elf
 fetch nanodns.elf https://github.com/drakmor/nanoDNS/releases/download/0.4a/nanodns.elf
 fetch nexHEN-PS5.elf https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS5.elf
-fetch kstuff.elf https://github.com/Fenix46/kstuff-ng-14.23/releases/download/v0.1.2/kstuff.elf
+cp "$SITE_REPO/luskstuff/luskstuff.elf" "$WORK/payloads/luskstuff.elf"
 fetch shadowmountplus.elf https://github.com/drakmor/ShadowMountPlus/releases/download/1.17beta13b/shadowmountplus.elf
 fetch savegarage-jb-ps5.elf https://github.com/chewlord76/save-garage-jb-ps5/releases/download/v1.68.0-jb-ps5.2/savegarage-jb-ps5.elf
 fetch ViceTuner_v2.4.2.elf https://github.com/HSgod/ViceTuner/releases/download/v2.4.2/ViceTuner_v2.4.2.elf
@@ -87,7 +87,7 @@ a8034055d6f9beaf4dffa4601d6505172579ab0c5f16874966f3bae89efce39f  pldmgr_v0.6.6.
 93a20d6279e41af4a3d7c5d19edfa7954711a30e6dee921f7a33f3e447ef2ab9  ftpsrv-ps5.elf
 9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464  nanodns.elf
 7ca88ac3bb30e45476188df820c33b652bb245baf06f8c910ea5a714c26e131b  nexHEN-PS5.elf
-9f8a3524dfc21cb72f7b2c1dd4b07d94872edc60beaf09e67b1947b183954e2f  kstuff.elf
+7f7b7693b853deef29da4b4cd4d4a87da3ddfb117a2b063a929dd1490017b969  luskstuff.elf
 ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e  shadowmountplus.elf
 8a31aecfe3546f8acbc5d7d605e0ffce12023283e235b8752e6c7e324715c459  savegarage-jb-ps5.elf
 c5eec71d9b933a2b2374a1bb9a2dcc8d4213f8b62d2d050908d1b45f6d56cbc7  ViceTuner_v2.4.2.elf

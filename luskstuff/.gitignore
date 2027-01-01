@@ -1,0 +1,15 @@
+build/*
+*.elf
+!dist/kstuff-fr.elf
+*.o
+*.bin
+*.d
+/.build-config
+/src/kelf
+/src/structs.inc
+/src/uelf/uelf
+__pycache__/
+
+
+/tools/*
+!/tools/build-linux.sh
