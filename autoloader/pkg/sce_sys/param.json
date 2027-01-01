@@ -1,0 +1,34 @@
+{
+  "applicationCategoryType": 0,
+  "applicationDrmType": "free",
+  "attribute": 0,
+  "attribute2": 0,
+  "attribute3": 0,
+  "contentBadgeType": 2,
+  "contentId": "IV9999-LAPY51235_00-WEBKITAUTOLOAD02",
+  "contentVersion": "01.000.000",
+  "downloadDataSize": 0,
+  "localizedParameters": {
+    "defaultLanguage": "en-US",
+    "en-US": {
+      "titleName": "WebKit Auto Loader",
+      "titleSortName": "WebKit Auto Loader"
+    },
+    "pt-BR": {
+      "titleName": "WebKit Auto Loader",
+      "titleSortName": "WebKit Auto Loader"
+    }
+  },
+  "masterVersion": "01.00",
+  "originContentVersion": "01.000.000",
+  "pubtoolInfo": "creation_date=2027-01-01,c_date=20270101,c_time=0,sdk_ver=1000051,st_type=digital50,img0_l0_size=0,img0_l1_size=0,img0_pc_size=18000000",
+  "pubtoolVer": "0x05500000",
+  "requiredSystemSoftwareVersion": "0x0000000000000000",
+  "sdkVersion": "0x0000000000000000",
+  "titleId": "LAPY51235",
+  "userDefinedParam1": 1,
+  "userDefinedParam2": 0,
+  "userDefinedParam3": 0,
+  "userDefinedParam4": 0,
+  "versionFileUri": ""
+}

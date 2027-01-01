@@ -1,0 +1,15 @@
+.DS_Store
+.build/
+build/
+dist/
+**/bin/
+**/obj/
+
+.deps/*
+!.deps/LibProsperoPKG/
+
+*.o
+!tools/crt1-14xx.o
+*.elf
+
+src/site_index.h
